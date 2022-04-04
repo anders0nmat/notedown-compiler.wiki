@@ -1,5 +1,3 @@
-# Notedown
-
 - [What is Notedown](#what-is-notedown)
 - [How does it work?](#how-does-it-work)
 
