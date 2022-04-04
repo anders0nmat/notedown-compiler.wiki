@@ -1,4 +1,6 @@
-- [What is Notedown](#what-is-notedown)
+- [What is Notedown?](#what-is-notedown)
+	- [So why does it exist?](#so-why-does-it-exist)
+	- [Duh, you can do this by xyz with markdown, just google](#duh-you-can-do-this-by-xyz-with-markdown-just-google)
 - [How does it work?](#how-does-it-work)
 
 ## What is Notedown?
@@ -18,3 +20,5 @@ And i am bad at googling...
 ## How does it work?
 
 The notedown compiler uses a handler-system to parse its files. There are [block handlers]() and [inline handlers]() and the compiler chooses based on the situation which type to use. A handler then takes care of correctly handling the current input and parsing it into an abstract syntax tree (AST). From there on, the AST is modified, simplified and finally turned into HTML code.
+
+To learn more see [Inner workings]().
