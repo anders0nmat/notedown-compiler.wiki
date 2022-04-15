@@ -15,6 +15,23 @@ Still text on Paragraph one.
 Text on paragraph two
 ```
 
++-- `html`
+	```html
+	<p>
+	Text of paragraph one
+	Still text on paragraph one.
+	</p>
+	<p>
+	Text on paragraph two
+	</p>
+	```
+
++-- Result
+	Text of paragraph one
+	Still text on Paragraph one.
+
+	Text on paragraph two
+
 ### Forced Linebreaks
 
 By default, linebreaks are treated as spaces (as html treats them as spaces anyway). If you want to force a linebreak, you can end a line with two spaces.
@@ -23,6 +40,18 @@ By default, linebreaks are treated as spaces (as html treats them as spaces anyw
 Text of paragraph one  
 Text on paragraph one, but on a new line
 ```
+
++-- `html`
+	```html
+	<p>
+	Text of paragraph one<br>
+	Text on paragraph one, but on a new line
+	</p>
+	```
+
++-- Result
+	Text of paragraph one  
+	Text on paragraph one, but on a new line
 
 ### Headings
 
@@ -38,6 +67,25 @@ As in markdown, headings are indicated by hashtags on the beginning of a line. T
 ####### No longer a Headline, printed as literal Text
 ```
 
++-- `html`
+	```html
+	<h1>Headline 1</h1>
+	<h2>Subheadline 2</h2>
+	<h6>Very-Sub Headline</h6>
+	<p>
+	####### No longer a Headline, printed as literal Text
+	</p>
+	```
+
++-- Result
+	# Headline 1
+
+	## Subheadline 2
+
+	###### Very-Sub Headline
+
+	####### No longer a Headline, printed as literal Text
+
 ### Inline Styling
 
 There is also a set of inline styling, such as bold, italic, underlined, strikethrough and highlight. **Inline styles do not span across multiple lines.** Starting styling symbols are only valid if they are *not* followed by a space.
@@ -52,6 +100,29 @@ text with *bold * styling
 But styling is */combinable/*
 Invalid */Styling*/
 ```
+
++-- `html`
+	```html
+	<p>
+	Text with <strong>bold</strong> styling.
+	Text without *bold styling
+	across multiple* lines
+	Text without * bold styling*
+	text with <strong>bold </strong> styling
+	</p>
+	But styling is <strong><em>combinable</em></strong>
+	Invalid */Styling*/
+	```
+
++-- Result
+	Text with *bold* styling.
+	Text without *bold styling
+	across multiple* lines
+	Text without * bold styling*
+	text with *bold * styling
+
+	But styling is */combinable/*
+	Invalid */Styling*/
 
 | Style | Symbol | Example
 | :--: | :--: | :--
@@ -89,6 +160,16 @@ Ordered Lists are indicated by starting a line with an integer number, followed 
 10. last Entry
 ```
 
++-- Result
+	1. First Entry
+	2. Second Entry
+		Continuation of second entry title
+
+		1. Sublist of second entry
+			See? Another subentry
+		1. it doesnt matter which number i put afront
+	10.  last Entry
+
 #### Unordered Lists
 
 Unordered Lists are indicated by a hyphen (`-`) at the beginning of a line, followed by a space.
@@ -102,6 +183,14 @@ Unordered Lists are indicated by a hyphen (`-`) at the beginning of a line, foll
 - three
 ```
 
++-- Result
+	- one
+	- two
+		- two.one
+		- two.two
+			- two.two.one
+	- three
+
 ### Horizontal Line
 
 If you want to make a horizontal line, you can do so by putting three or more hyphens on a line with nothing else (not even spaces).
@@ -113,6 +202,13 @@ This text is below the line
 ----------
 This text is below another line
 ```
+
++-- Result
+	This text is above the line
+	---
+	This text is below the line
+	----------
+	This text is below another line
 
 <details open>
 <summary><code>html</code></summary>
@@ -135,6 +231,14 @@ There is also a special type of blockquote if you put two `>` followed by a spac
 
 >> Put your inspirational qoute here
 ```
+
++-- Result
+	> This is a blockquote
+		you can even nest them
+
+		> Blockquoteception
+
+	>> Put your inspirational qoute here
 
 ### (WIP) Links
 
@@ -162,6 +266,11 @@ See, an [example](example.com) website.
 This is a url: [](example.com)
 ```
 
++-- Result
+	See, an [example](example.com) website.
+
+	This is a url: [](example.com)
+
 #### Picture Links `<sym> = '!'`
 
 `<content>` is used as the alternative text, in case the picture was unable to load. **This is not stylable, any styles applied are just ignored**  
@@ -170,6 +279,9 @@ This is a url: [](example.com)
 ```
 Look at this picture [Cute]!(/pictures/kitten.png)
 ```
+
++-- Result
+	Look at this picture [Cute]!(/pictures/kitten.png)
 
 #### Footnote Links `<sym> = '^'`
 
@@ -181,6 +293,11 @@ Some annotations[1]^(one) but some are missing[2]^(two)
 
 And short Syntax[]^(1)
 ```
+
++-- Result
+	Some annotations[1]^(one) but some are missing[2]^(two)
+
+	And short Syntax[]^(1)
 
 ### (WIP) Tables
 
@@ -206,6 +323,21 @@ But it is not four, so it doesnt count
 
 ````````
 
++-- Result
+	```
+	a fenced code block where  double spaces also work
+	```
+
+	````
+	A fenced code block using three backticks:
+	```
+	on a line alone (normally closing the block)
+	or even five:
+	`````
+	But it is not four, so it doesnt count
+	````
+
+
 #### (WIP) Syntax Highlighting
 
 ### (WIP) Definition Lists
@@ -223,6 +355,11 @@ I think this is good :thumbsup:
 But some people think otherwise :thumbsdown:
 ```
 
++-- Result
+	I think this is good :thumbsup:
+
+	But some people think otherwise :thumbsdown:
+
 ## New features
 
 ### Informations
@@ -236,6 +373,10 @@ Optionally `name` can be surrounded by colons (`>:name:>`) to indicate that you 
 This is critical information
 >warn> Please proceed with caution
 ```
+
++-- Result
+	This is critical information
+	>warn> Please proceed with caution
 
 ### More Links
 
@@ -254,6 +395,14 @@ But another section will be red. See [Unknown Section]#
 Giving a hover message to [section 2]#{:"Brings you here"}
 ```
 
++-- Result
+	## Section 2
+
+	Lets see where this leads us. See [Section 2]#.
+	But another section will be red. See [Unknown Section]#
+
+	Giving a hover message to [section 2]#{:"Brings you here"}
+
 #### Styling Element
 
 A styling element allows you to make a portion of text appear different to the text around it. Its syntax is similar to the one of links, but with curly brackets instead of normal ones: `[<content>]{<commands>}`. With this syntax, `<commands>` is applied to `<content>`. See [Commands]() for more information.
@@ -261,6 +410,9 @@ A styling element allows you to make a portion of text appear different to the t
 ```
 There is [red text]{>color:red} among us.
 ```
+
++-- Result
+	There is [red text]{>color:red} among us.
 
 #### Content Replace
 
@@ -270,6 +422,9 @@ Where `content` is any (styled) inline text that is shown if your content was no
 ```
 There is content [here]<%end>
 ```
+
++-- Result
+	There is content [here]<%end>
 
 ### IDs
 
@@ -314,6 +469,27 @@ Here is content to [replace]<%>
 %<repl>: see and enjoy
 %<replace>: consume
 ```
+
++-- Result
+	Link with later [definition](%def) 
+	Link with later [definition](%)
+	Link to [](%google)
+
+	Link to [section 3]#{%funky}
+
+	Here is content to [replace]<%repl>
+	Here is content to [replace]<%>
+
+	---
+
+	%(def): example.com :"An Example"
+	%(definition): wikipedia.org
+	%(google): https:://google.com
+
+	%{funky}: >color:red
+
+	%<repl>: see and enjoy
+	%<replace>: consume
 
 ### Commands
 
